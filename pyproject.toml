@@ -1,0 +1,26 @@
+[project]
+name = "factmem"
+version = "0.1.0"
+description = "Deterministic facts pipeline for codebases — parses source into compact Parquet snapshots exposed via MCP."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sasha Bolotnov", email = "abolotnov@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "tree-sitter>=0.23",
+    "tree-sitter-python>=0.23",
+    "pyarrow>=18",
+    "click>=8",
+    "tabulate>=0.9",
+    "mcp>=1.0",
+    "anthropic>=0.40",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+code-knowledge-index = "factmem.cli:main"
+factmem-mcp = "factmem.mcp.server:mcp_main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

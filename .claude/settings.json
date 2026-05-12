@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "factmem": {
+      "command": "factmem-mcp"
+    }
+  }
+}
