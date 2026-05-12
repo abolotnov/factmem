@@ -2,7 +2,11 @@
 
 Measures token savings: raw source files sent to an LLM vs factmem MCP tool responses for the same discovery queries.
 
-## How to run
+## Two benchmarks
+
+### `benchmark/run.py` — heuristic (does not use real inference)
+
+Estimates token savings using a `len(text) // 4` approximation. No API calls, no cost. Good for quick iteration and comparing changes to the snapshot format or tool responses.
 
 ```bash
 uv run python benchmark/run.py \
@@ -10,15 +14,31 @@ uv run python benchmark/run.py \
   --project-id yourproject
 ```
 
-The script auto-generates a snapshot on first run. Pass `--regenerate` to re-index.
+### `benchmark/run_live.py` — live (uses real inference)
+
+Sends the same queries to an actual Claude agent with factmem tools available and reports real `input_tokens` / `output_tokens` from the API. More accurate — reflects actual model behavior, caching effects, and tool call overhead. Requires `ANTHROPIC_API_KEY`.
+
+```bash
+uv run python benchmark/run_live.py \
+  --root-path /path/to/your/project \
+  --project-id yourproject \
+  --model claude-haiku-4-5
+```
+
+Both scripts auto-generate a snapshot on first run. Pass `--regenerate` to re-index.
 
 ```
-Options:
+Shared options:
   --root-path     Repository root to index and benchmark (required)
   --project-id    Label for the project (default: root directory name)
   --output-dir    Where to write the snapshot (default: <root>/../tmp/factmem_bench)
   --snapshot-dir  Point at an existing snapshot dir to skip indexing
   --regenerate    Force re-index even if snapshot already exists
+
+run_live.py only:
+  --model         Claude model to use (default: claude-haiku-4-5)
+  --max-tokens    Max output tokens per agent turn (default: 10000)
+  --verbose       Print per-turn token counts during each query
 ```
 
 ## Picking a pet codebase
